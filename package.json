@@ -1,0 +1,13 @@
+{
+  "name": "farmdirect-local-two-sites",
+  "version": "1.0.0",
+  "description": "Two localhost websites for farmer and customer POV using Socket.IO",
+  "main": "harvest-hub-server.js",
+  "scripts": {
+    "start": "node harvest-hub-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5"
+  }
+}

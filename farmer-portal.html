@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmDirect Farmer Portal</title>
+
+  <link rel="stylesheet" href="farmdirect-local-style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="brand">
+      <span>🌿</span>
+      <b>FarmDirect</b>
+      <small>Farmer Portal</small>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/customer-market.html" target="_blank">Open Customer Site</a>
+      <span class="pill">Localhost Demo</span>
+    </div>
+  </nav>
+
+  <section class="hero farmer-hero">
+    <div class="hero-left">
+      <span class="badge">👨‍🌾 Farmer POV</span>
+      <h1>Sell your crops directly to nearby customers.</h1>
+      <p>
+        Login, select your village location, upload crop images, set price,
+        receive orders, and accept or reject them in real-time.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#loginBox" class="primary-btn">Start Selling</a>
+        <a href="#ordersPanel" class="outline-btn">View Orders</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Today’s Farmer Dashboard</h3>
+      <div class="mini-row">
+        <span>🌾 Crops Listed</span>
+        <b id="farmerCropCount">0</b>
+      </div>
+      <div class="mini-row">
+        <span>📦 Orders Received</span>
+        <b id="farmerOrderCount">0</b>
+      </div>
+      <div class="mini-row">
+        <span>✅ Accepted Orders</span>
+        <b id="farmerAcceptedCount">0</b>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="grid-two">
+
+      <div class="glass-card" id="loginBox">
+        <div class="section-title">
+          <span>🔐</span>
+          <div>
+            <h2>Farmer Login</h2>
+            <p>Enter your details to start adding crops.</p>
+          </div>
+        </div>
+
+        <form id="farmerLoginForm" class="form">
+          <label>Farmer Name</label>
+          <input type="text" id="farmerName" placeholder="Example: Ravi Kumar" required>
+
+          <label>Phone Number</label>
+          <input type="tel" id="farmerPhone" placeholder="Example: 9876543210" required>
+
+          <label>Select Location</label>
+          <select id="farmerLocation" required>
+            <option value="">Choose your area</option>
+            <option>Alamadi</option>
+            <option>Red Hills</option>
+            <option>Avadi</option>
+            <option>Ponneri</option>
+            <option>Ambattur</option>
+            <option>Thiruvallur</option>
+            <option>Chennai Rural</option>
+          </select>
+
+          <button type="submit" class="primary-btn full">Login / Register</button>
+        </form>
+
+        <div class="status-box" id="farmerStatus">
+          Not logged in yet.
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-title">
+          <span>🌱</span>
+          <div>
+            <h2>Add Crop for Sale</h2>
+            <p>This product will appear instantly on the customer website.</p>
+          </div>
+        </div>
+
+        <form id="cropForm" class="form">
+          <label>Crop Name</label>
+          <input type="text" id="cropName" placeholder="Example: Tomato" required>
+
+          <label>Category</label>
+          <select id="cropCategory" required>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Greens">Greens</option>
+          </select>
+
+          <div class="form-row">
+            <div>
+              <label>Price</label>
+              <input type="number" id="cropPrice" placeholder="35" min="1" required>
+            </div>
+            <div>
+              <label>Unit</label>
+              <select id="cropUnit">
+                <option value="kg">kg</option>
+                <option value="dozen">dozen</option>
+                <option value="litre">litre</option>
+                <option value="packet">packet</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Available Quantity</label>
+          <input type="number" id="cropQuantity" placeholder="50" min="1" required>
+
+          <label>Crop Image</label>
+          <input type="file" id="cropImage" accept="image/*" required>
+
+          <label>Short Description</label>
+          <textarea id="cropDescription" placeholder="Fresh organic tomatoes harvested today..." required></textarea>
+
+          <button type="submit" class="primary-btn full">List Crop</button>
+        </form>
+      </div>
+
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <span>🧺</span>
+        <div>
+          <h2>My Listed Crops</h2>
+          <p>Products added by you will be displayed here.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="myCropsGrid"></div>
+    </section>
+
+    <section class="section-block" id="ordersPanel">
+      <div class="section-title">
+        <span>📦</span>
+        <div>
+          <h2>Received Orders</h2>
+          <p>Accept or reject customer orders. Status updates reflect on customer website.</p>
+        </div>
+      </div>
+
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <span>💬</span>
+        <div>
+          <h2>Live Chat</h2>
+          <p>Chat with customers in real-time.</p>
+        </div>
+      </div>
+
+      <div class="chat-box">
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <form class="chat-form" id="farmerChatForm">
+          <input type="text" id="farmerChatInput" placeholder="Type reply to customer..." required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="farmer-portal-logic.js"></script>
+</body>
+</html>

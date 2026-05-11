@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FarmDirect Customer Market</title>
+
+  <link rel="stylesheet" href="farmdirect-local-style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="brand">
+      <span>🌿</span>
+      <b>FarmDirect</b>
+      <small>Customer Market</small>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/farmer-portal.html" target="_blank">Open Farmer Site</a>
+      <button class="cart-button" id="openCartBtn">
+        🛒 Cart <span id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero customer-hero">
+    <div class="hero-left">
+      <span class="badge">🛒 Customer POV</span>
+      <h1>Buy fresh crops directly from local farmers.</h1>
+      <p>
+        Browse farmer-listed products, add to cart, place orders, track status,
+        and chat with farmers instantly.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#marketplace" class="primary-btn">Explore Products</a>
+        <a href="#customerOrders" class="outline-btn">My Orders</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Fresh From Farm</h3>
+      <div class="mini-row">
+        <span>🥦 Available Products</span>
+        <b id="availableProductCount">0</b>
+      </div>
+      <div class="mini-row">
+        <span>👨‍🌾 Farmers Online</span>
+        <b id="farmerCount">0</b>
+      </div>
+      <div class="mini-row">
+        <span>📦 Your Orders</span>
+        <b id="customerOrderCount">0</b>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="section-block" id="marketplace">
+      <div class="section-title">
+        <span>🛍️</span>
+        <div>
+          <h2>Marketplace</h2>
+          <p>Products added by farmers are shown here in real-time.</p>
+        </div>
+      </div>
+
+      <div class="market-tools">
+        <input type="text" id="searchInput" placeholder="Search tomato, rice, milk...">
+
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Grains">Grains</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Greens">Greens</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="marketGrid"></div>
+    </section>
+
+    <section class="section-block" id="customerOrders">
+      <div class="section-title">
+        <span>📦</span>
+        <div>
+          <h2>My Orders</h2>
+          <p>When farmers accept or reject orders, status updates appear here.</p>
+        </div>
+      </div>
+
+      <div class="orders-list" id="customerOrdersList"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <span>💬</span>
+        <div>
+          <h2>Live Chat</h2>
+          <p>Send messages to farmers.</p>
+        </div>
+      </div>
+
+      <div class="chat-box">
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <form class="chat-form" id="customerChatForm">
+          <input type="text" id="customerNameForChat" placeholder="Your name" required>
+          <input type="text" id="customerChatInput" placeholder="Message farmer..." required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h2>🛒 Your Cart</h2>
+      <button id="closeCartBtn">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <b id="cartTotal">₹0</b>
+    </div>
+
+    <form id="orderForm" class="form">
+      <h3>Place Order</h3>
+
+      <label>Your Name</label>
+      <input type="text" id="orderCustomerName" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="orderCustomerPhone" required>
+
+      <label>Delivery Address</label>
+      <textarea id="orderCustomerAddress" required></textarea>
+
+      <button type="submit" class="primary-btn full">Place Order</button>
+    </form>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="customer-market-logic.js"></script>
+</body>
+</html>
